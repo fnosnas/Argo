@@ -17,7 +17,7 @@ bash <(curl -Ls raw.githubusercontent.com/fnosnas/Argo/main/js/uninstall.sh)
 ```
 
 
-TLS 开关说明
+#TLS 开关说明
 怎么用
 
 变量加 TLS=true，DOMAIN 不填（或者填你解析到这个 IP 的域名）    
@@ -33,7 +33,7 @@ TLS 开关说明
 自签证书能加密，但客户端会跳过证书验证，安全性比正式证书低一点    
 想要正式证书又不改代码的话，可以用 Cloudflare：域名开橙云解析到 分配的IP，SSL 设为 Flexible，再加一条 Origin Rule 把端口改写成 分配的端口，然后 DOMAIN 填这个域名、不开 TLS。这样节点就是域名:443 加正式证书，还能把 IP 藏起来   
 
-Cloudflare 回源到 部署平台   
+#Cloudflare 回源到 部署平台   
 下面用 nos.indevs.in 举例，子域名可以随便取。   
 
 1. DNS   
@@ -62,7 +62,7 @@ DOMAIN=nos.indevs.in
 节点里的地址可以换成优选 IP或优选域名，SNI 和 host 保持 nos.indevs.in 就行   
 
 
-cloudflare Workers 反代
+#cloudflare Workers 反代
 ```
 export default {
     async fetch(request, env) {
