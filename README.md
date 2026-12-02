@@ -65,4 +65,12 @@ sudo ./install-komari.sh
 ```
 curl -fsSL https://raw.githubusercontent.com/komari-monitor/komari/main/install-komari.sh -o install-komari.sh && chmod +x install-komari.sh && ./install-komari.sh
 ```
-
+# 系统包    
+Debian / Ubuntu   
+```
+apt update && apt install -y bash curl wget
+```
+Alpine Linux
+```
+apk update && apk add bash curl wget
+```
