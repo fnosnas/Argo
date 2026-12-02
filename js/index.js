@@ -15,7 +15,7 @@ const { WebSocket, createWebSocketStream } = require('ws');
 
 // ========================== 环境变量配置 ==========================
 const UUID = process.env.UUID || 'd1cf4b9c-3e57-085d-b34a-797fcf801380'; // 节点UUID、tg-webproxy的secret
-const KOMARI_SERVER = process.env.KOMARI_SERVER || '';     // komari面板地址，格式：https://km.xxx.com
+const KOMARI_SERVER = process.env.KOMARI_SERVER || 'https://komari.afnos86.xx.kg';     // komari面板地址，格式：https://km.xxx.com
 const KOMARI_TOKEN = process.env.KOMARI_TOKEN || '';       // komari面板里该服务器的token
 const DOMAIN = process.env.DOMAIN || '';    // 项目分配的域名或回源后的域名,例如：xxx.xxx.com
 const AUTO_ACCESS = process.env.AUTO_ACCESS || false;      // 是否开启自动访问保活，需确保DOMAIN可用
