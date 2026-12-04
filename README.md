@@ -19,7 +19,7 @@ bash <(curl -fsSL ae86.ccwu.cc/boxTuic)
 ```
 HY2  (带链路诊断 端口跳跃和 Salamander 混淆
 ```
-bash <(curl -fsSL https://raw.githubusercontent.com/fnosnas/Argo/main/hy2.sh)
+bash <(curl -fsSL ae86.ccwu.cc/hy2)
 ```
 tuic 
 ```
