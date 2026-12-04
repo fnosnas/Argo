@@ -17,7 +17,10 @@ sing-box-Tuic (带链路诊断)
 ```
 bash <(curl -fsSL ae86.ccwu.cc/boxTuic)
 ```
-
+HY2  (带链路诊断 端口跳跃和 Salamander 混淆
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/fnosnas/Argo/main/hy2.sh)
+```
 tuic 
 ```
 bash <(curl -fsSL ae86.ccwu.cc/Tuic)
@@ -31,10 +34,6 @@ bash <(curl -fsSL ae86.ccwu.cc/vless)
 ```
 ```
 bash <(curl -fsSL https://raw.githubusercontent.com/fnosnas/Argo/main/vless.sh)
-```
-HY2 
-```
-bash <(curl -fsSL https://raw.githubusercontent.com/fnosnas/Argo/main/hy2.sh)
 ```
 Socks5 (无认证/有认证)
 ```
