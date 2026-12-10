@@ -8,6 +8,7 @@
 RED='\033[31m'; GREEN='\033[32m'; YELLOW='\033[33m'; BLUE='\033[36m'; PLAIN='\033[0m'
 SYSCTL_CONF="/etc/sysctl.d/99-bbr.conf"
 NEED_REBOOT=0
+STATUS_MSG=""
 
 [[ $EUID -ne 0 ]] && echo -e "${RED}请使用 root 用户运行此脚本！${PLAIN}" && exit 1
 
@@ -118,7 +119,8 @@ install_kernel() {
 
     enable_bbr   # 预写配置，重启进入新内核后自动生效
     NEED_REBOOT=1
-    echo -e "${GREEN}新内核安装完成，重启后 BBR 将自动生效！${PLAIN}"
+    echo -e "${GREEN}新内核安装完成！${PLAIN}"
+    STATUS_MSG="${YELLOW}⚠ 新内核已安装，必须重启 VPS 后 BBR 才会生效（菜单选 2）！${PLAIN}"
 }
 
 # ---------------- 启动时自动检测处理 ----------------
@@ -126,11 +128,17 @@ auto_check() {
     echo -e "${BLUE}正在检测 BBR 状态...${PLAIN}"
     if bbr_supported; then
         if bbr_enabled && fq_enabled && tune_enabled; then
-            echo -e "${GREEN}BBR + FQ 及内核加速已开启，无需操作。${PLAIN}"
+            STATUS_MSG="${GREEN}✔ 当前系统已安装 BBR，BBR + FQ 及内核加速功能已全部开启，无需任何操作！${PLAIN}"
         else
             echo -e "${YELLOW}内核支持 BBR，但未完全开启，正在开启...${PLAIN}"
             enable_bbr
-            bbr_enabled && echo -e "${GREEN}BBR 开启成功！${PLAIN}" || echo -e "${RED}BBR 开启失败，请检查。${PLAIN}"
+            if bbr_enabled && fq_enabled; then
+                echo -e "${GREEN}BBR 开启成功！${PLAIN}"
+                NEED_REBOOT=1
+                STATUS_MSG="${YELLOW}⚠ BBR + FQ 及内核加速已全部开启，建议重启 VPS 使所有参数完全生效（菜单选 2）！${PLAIN}"
+            else
+                STATUS_MSG="${RED}✘ BBR 开启失败，请检查系统日志。${PLAIN}"
+            fi
         fi
     else
         install_kernel
@@ -160,8 +168,12 @@ show_status() {
         echo -e " BBR 状态: ${RED}未启动${PLAIN}"
     fi
     tune_enabled && echo -e " 内核加速: ${GREEN}已开启${PLAIN}" || echo -e " 内核加速: ${RED}未开启${PLAIN}"
-    [[ $NEED_REBOOT == 1 ]] && echo -e " ${YELLOW}提示：已安装新内核，需重启生效！${PLAIN}"
     echo "------------------------------------------------"
+    if [[ $NEED_REBOOT == 1 ]]; then
+        echo -e " ${YELLOW}⚠ 提示：配置已变更，请重启 VPS 使其完全生效（菜单选 2）${PLAIN}"
+    elif bbr_enabled && fq_enabled && tune_enabled; then
+        echo -e " ${GREEN}✔ 当前 BBR 安装及加速功能已全部开启${PLAIN}"
+    fi
 }
 
 # ---------------- 菜单功能 2：重启 ----------------
@@ -175,6 +187,7 @@ detect_system
 clear
 auto_check
 show_status
+echo -e "\n ${STATUS_MSG}"
 
 while true; do
     echo -e "\n ${BLUE}简易 BBR 管理${PLAIN}"
