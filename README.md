@@ -4,7 +4,10 @@ VPS线路检测:
 ```
 bash <(curl -fsSL ae86.ccwu.cc/route)
 ```
-
+bbr
+```
+bash <(curl -fsSL ae86.ccwu.cc/bbr)
+```
 # 🚀 VPS运行以下脚本   (端口转发小鸡安装用 → 容器端口，连接用 → 访问端口)
 Argo隧道  (带链路诊断) 
 ```
