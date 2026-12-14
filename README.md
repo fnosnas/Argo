@@ -109,5 +109,6 @@ services:
         remotePort = 15000
         EOF
         exec /usr/bin/frpc -c /tmp/frpc.toml
+        transport.poolCount = 20
 ```
 
