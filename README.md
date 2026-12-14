@@ -113,5 +113,5 @@ services:
 ```
 踩坑注意:
 「这个端口是 HTTPS 的吗？」y/n   
-飞牛 NAS 的 5666 端口是普通 HTTP（飞牛的 5667 才是 HTTPS），导致 Caddy 用 HTTPS 去连飞牛的 HTTP 端口，协议对不上报 502
+ 如果是飞牛 NAS 的 5666 端口是普通 HTTP（飞牛的 5667 才是 HTTPS），导致 Caddy 用 HTTPS 去连飞牛的 HTTP 端口，协议对不上报 502
 
