@@ -76,6 +76,10 @@ Debian / Ubuntu
 ```
 apt update && apt install -y bash curl wget
 ```
+Alpine Linux
+```
+apk update && apk add bash curl wget
+```
 
 备注:
 nas-frp Docker → Compose
@@ -106,7 +110,4 @@ services:
         EOF
         exec /usr/bin/frpc -c /tmp/frpc.toml
 ```
-Alpine Linux
-```
-apk update && apk add bash curl wget
-```
+
