@@ -346,6 +346,7 @@ allowPorts = [ { start = $REMOTE_PORT_MIN, end = $REMOTE_PORT_MAX } ]
 auth.method = "token"
 auth.token = "$TOKEN"
 transport.tls.force = true
+transport.maxPoolCount = 50
 
 log.to = "$LOG_DIR/frps.log"
 log.level = "info"
@@ -374,6 +375,7 @@ loginFailExit = false
 auth.method = "token"
 auth.token = "$TOKEN"
 transport.tls.enable = true
+transport.poolCount = 20
 
 [[proxies]]
 name = "nas-web"
