@@ -8,6 +8,10 @@ bbr
 ```
 bash <(curl -fsSL ae86.ccwu.cc/bbr)
 ```
+frp
+```
+bash <(curl -fsSL ae86.ccwu.cc/frp)
+```
 # 🚀 VPS运行以下脚本   (端口转发小鸡安装用 → 容器端口，连接用 → 访问端口)
 Argo隧道  (带链路诊断) 
 ```
