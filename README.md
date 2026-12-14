@@ -94,7 +94,7 @@ services:
     command:
       - |
         cat > /tmp/frpc.toml <<'EOF'
-        serverAddr = "1.2.3.4"
+        serverAddr = "1.2.3.4"   # vps IP
         serverPort = 7000
         loginFailExit = false
         auth.method = "token"
@@ -105,7 +105,7 @@ services:
         name = "nas-web"
         type = "tcp"
         localIP = "127.0.0.1"
-        localPort = 5666
+        localPort = 5666      # 目标端口
         remotePort = 15000
         EOF
         exec /usr/bin/frpc -c /tmp/frpc.toml
