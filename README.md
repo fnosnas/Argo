@@ -76,6 +76,36 @@ Debian / Ubuntu
 ```
 apt update && apt install -y bash curl wget
 ```
+
+备注:
+nas-frp Docker → Compose
+```
+services:
+  frpc:
+    image: fatedier/frpc:v0.61.1          # 版本号与 VPS 菜单 3 中显示的一致
+    container_name: frpc
+    restart: always
+    network_mode: host
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /tmp/frpc.toml <<'EOF'
+        serverAddr = "1.2.3.4"
+        serverPort = 7000
+        loginFailExit = false
+        auth.method = "token"
+        auth.token = "换成你的密钥"
+        transport.tls.enable = true
+
+        [[proxies]]
+        name = "nas-web"
+        type = "tcp"
+        localIP = "127.0.0.1"
+        localPort = 5666
+        remotePort = 15000
+        EOF
+        exec /usr/bin/frpc -c /tmp/frpc.toml
+```
 Alpine Linux
 ```
 apk update && apk add bash curl wget
