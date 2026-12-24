@@ -1,7 +1,7 @@
 {
   "name": "nzws-js",
   "version": "0.1.0",
-  "description": "nzws-js (komari)",
+  "description": "nzws-js",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
