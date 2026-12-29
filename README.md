@@ -28,6 +28,10 @@ HY2  (带链路诊断 端口跳跃和 Salamander 混淆
 ```
 bash <(curl -fsSL ae86.ccwu.cc/hy2)
 ```
+xhttp
+```
+bash <(curl -fsSL ae86.ccwu.cc/xhttp)
+```
 tuic 
 ```
 bash <(curl -fsSL ae86.ccwu.cc/Tuic)
